@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ravvis Media — Caption Writing Template</title>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--deep:#0e333b;--teal:#074f5e;--sky:#c4e1e9;--gold:#a89060;--white:#ffffff;--surface:#f4f9fb;--border:#daedf3;--text:#1a2e33;--muted:#5a7a82;--font:'Urbanist',sans-serif;}
+body{font-family:var(--font);background:var(--surface);color:var(--text);padding:40px 20px;}
+.page{max-width:820px;margin:0 auto;}
+
+.header{background:linear-gradient(135deg,var(--teal),var(--deep));border-radius:14px;padding:36px 44px;margin-bottom:28px;position:relative;overflow:hidden;}
+.header::after{content:'✍️';position:absolute;right:44px;top:50%;transform:translateY(-50%);font-size:72px;opacity:0.08;}
+.header-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.header h1{font-size:28px;font-weight:800;color:var(--white);letter-spacing:-0.5px;margin-bottom:6px;}
+.header p{font-size:13px;color:rgba(196,225,233,0.75);max-width:480px;line-height:1.5;}
+.header-meta{display:flex;gap:16px;margin-top:18px;flex-wrap:wrap;}
+.meta-f{flex:1;min-width:130px;}
+.meta-f label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(196,225,233,0.45);display:block;margin-bottom:4px;}
+.meta-f input,.meta-f select{background:rgba(255,255,255,0.1);border:1px solid rgba(196,225,233,0.15);border-radius:7px;padding:7px 11px;font-family:var(--font);font-size:13px;color:var(--white);width:100%;outline:none;}
+.meta-f input::placeholder{color:rgba(196,225,233,0.35);}
+.meta-f select option{color:var(--text);background:white;}
+
+/* GUIDE BOX */
+.guide{background:var(--white);border-radius:12px;border:1px solid var(--border);margin-bottom:20px;padding:24px 28px;}
+.guide h2{font-size:15px;font-weight:700;color:var(--deep);margin-bottom:14px;}
+.guide-parts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.guide-part{border-radius:10px;padding:14px;text-align:center;}
+.gp-hook{background:rgba(168,144,96,0.08);border:1px solid rgba(168,144,96,0.2);}
+.gp-body{background:rgba(7,79,94,0.06);border:1px solid rgba(7,79,94,0.15);}
+.gp-cta{background:rgba(45,138,94,0.07);border:1px solid rgba(45,138,94,0.2);}
+.gp-hash{background:rgba(14,51,59,0.05);border:1px solid rgba(14,51,59,0.12);}
+.guide-part .gp-num{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+.gp-hook .gp-num{color:var(--gold);}
+.gp-body .gp-num{color:var(--teal);}
+.gp-cta .gp-num{color:#2d8a5e;}
+.gp-hash .gp-num{color:var(--deep);}
+.guide-part h3{font-size:13px;font-weight:700;color:var(--deep);margin-bottom:4px;}
+.guide-part p{font-size:11px;color:var(--muted);line-height:1.5;}
+
+/* CAPTION ENTRY */
+.caption-entry{background:var(--white);border-radius:12px;border:1px solid var(--border);margin-bottom:16px;overflow:hidden;}
+.ce-header{background:var(--deep);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;}
+.ce-title{font-size:13px;font-weight:700;color:var(--white);}
+.ce-meta{display:flex;gap:8px;align-items:center;}
+.platform-tag{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:20px;border:1px solid rgba(196,225,233,0.2);color:rgba(196,225,233,0.6);}
+.day-tag{font-size:10px;font-weight:700;color:var(--gold);letter-spacing:0.5px;}
+.ce-body{padding:20px 24px;}
+
+.caption-part{margin-bottom:18px;border-radius:10px;overflow:hidden;}
+.cp-label{padding:8px 14px;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+.cp-hook .cp-label{background:rgba(168,144,96,0.1);color:var(--gold);}
+.cp-body-s .cp-label{background:rgba(7,79,94,0.07);color:var(--teal);}
+.cp-cta .cp-label{background:rgba(45,138,94,0.07);color:#2d8a5e;}
+.cp-hash .cp-label{background:rgba(14,51,59,0.05);color:var(--deep);}
+.cp-label .tip{font-weight:400;text-transform:none;letter-spacing:0;font-size:10px;color:var(--muted);font-style:italic;}
+
+textarea{width:100%;font-family:var(--font);font-size:14px;color:var(--text);border:1px solid var(--border);border-top:none;border-radius:0 0 8px 8px;padding:10px 14px;background:var(--surface);resize:vertical;line-height:1.65;outline:none;transition:border-color 0.2s;}
+textarea:focus{border-color:var(--teal);background:var(--white);}
+
+.char-count{text-align:right;font-size:11px;color:var(--muted);margin-top:4px;}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.field-label{font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:5px;display:block;}
+input[type=text],select{width:100%;font-family:var(--font);font-size:14px;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 13px;background:var(--surface);transition:border-color 0.2s;outline:none;}
+input:focus,select:focus{border-color:var(--teal);background:var(--white);}
+
+.status-row{display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
+.status-btn{padding:5px 14px;border-radius:20px;border:1px solid var(--border);background:var(--surface);font-family:var(--font);font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;transition:all 0.2s;}
+.status-btn.draft{border-color:rgba(168,144,96,0.4);color:var(--gold);}
+.status-btn.review{border-color:rgba(7,79,94,0.4);color:var(--teal);}
+.status-btn.approved{border-color:rgba(45,138,94,0.4);color:#2d8a5e;}
+.status-btn.active-draft{background:var(--gold);color:white;border-color:var(--gold);}
+.status-btn.active-review{background:var(--teal);color:white;border-color:var(--teal);}
+.status-btn.active-approved{background:#2d8a5e;color:white;border-color:#2d8a5e;}
+.status-label{font-size:11px;color:var(--muted);padding-top:6px;}
+
+.tips-box{background:rgba(168,144,96,0.05);border:1px solid rgba(168,144,96,0.2);border-radius:10px;padding:20px 24px;margin-bottom:20px;}
+.tips-box h3{font-size:13px;font-weight:700;color:var(--gold);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.5px;}
+.tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.tip-item{font-size:13px;color:var(--text);line-height:1.55;padding-left:16px;position:relative;}
+.tip-item::before{content:'→';position:absolute;left:0;color:var(--gold);font-weight:700;}
+
+.add-btn{width:100%;padding:14px;border:2px dashed var(--border);border-radius:10px;background:transparent;font-family:var(--font);font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;transition:all 0.2s;margin-bottom:16px;}
+.add-btn:hover{border-color:var(--teal);color:var(--teal);}
+
+.footer{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:var(--white);border-radius:12px;border:1px solid var(--border);}
+.footer p{font-size:12px;color:var(--muted);}
+.btn{background:var(--teal);color:var(--white);font-family:var(--font);font-size:13px;font-weight:700;padding:11px 24px;border-radius:8px;border:none;cursor:pointer;}
+.btn-out{background:transparent;color:var(--teal);border:1px solid var(--teal);margin-right:8px;}
+.btn-out:hover,.btn:hover{background:var(--deep);border-color:var(--deep);color:var(--white);}
+@media print{body{background:white;}.header,.ce-header{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.footer .btn,.footer .btn-out,.add-btn{display:none;}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-tag">Ravvis Media — Caption Writing Template</div>
+    <h1>Caption Writing Sheet</h1>
+    <p>One sheet per client per week. Complete all sections for every post before submitting for review. Never schedule without approval.</p>
+    <div class="header-meta">
+      <div class="meta-f"><label>Client / Brand</label><input type="text" placeholder="Brand name"></div>
+      <div class="meta-f"><label>Week Of</label><input type="text" placeholder="e.g. May 12 – 18"></div>
+      <div class="meta-f"><label>Written By</label><input type="text" placeholder="Your name"></div>
+      <div class="meta-f">
+        <label>Submit For Review By</label>
+        <input type="text" placeholder="DD / MM / YYYY">
+      </div>
+    </div>
+  </div>
+
+  <!-- GUIDE -->
+  <div class="guide">
+    <h2>Caption Structure — Use This for Every Post</h2>
+    <div class="guide-parts">
+      <div class="guide-part gp-hook">
+        <div class="gp-num">Step 1</div>
+        <h3>The Hook</h3>
+        <p>First 1 to 2 lines. Must stop the scroll. Ask a question, make a bold statement, or call out the reader directly.</p>
+      </div>
+      <div class="guide-part gp-body">
+        <div class="gp-num">Step 2</div>
+        <h3>The Body</h3>
+        <p>2 to 5 lines delivering value, context, or story. Support the hook. Keep it scannable — short lines or line breaks.</p>
+      </div>
+      <div class="guide-part gp-cta">
+        <div class="gp-num">Step 3</div>
+        <h3>The CTA</h3>
+        <p>One clear action. DM us. Click the link. Comment below. Save this. Follow for more. One CTA only — not three.</p>
+      </div>
+      <div class="guide-part gp-hash">
+        <div class="gp-num">Step 4</div>
+        <h3>Hashtags</h3>
+        <p>5 to 15 relevant hashtags. Mix niche and broad. Keep them in the caption or first comment — never random.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips-box">
+    <h3>Quick Reminders Before You Write</h3>
+    <div class="tips-grid">
+      <div class="tip-item">Read the visual or watch the video before writing. Your caption must match what is being shown.</div>
+      <div class="tip-item">Write in the brand's tone — not yours. Check the brand voice in the client folder.</div>
+      <div class="tip-item">The hook is everything. If the first line is boring, nothing else matters. Rewrite it until it lands.</div>
+      <div class="tip-item">Run everything through Grammarly before submitting. One typo in a client post is one too many.</div>
+      <div class="tip-item">Keep emojis purposeful. One or two with intent is fine. A wall of emojis is not Ravvis.</div>
+      <div class="tip-item">Every caption needs a CTA. If the reader does not know what to do next, the post has failed.</div>
+    </div>
+  </div>
+
+  <!-- CAPTION 1 -->
+  <div class="caption-entry">
+    <div class="ce-header">
+      <div class="ce-title">Post 1</div>
+      <div class="ce-meta">
+        <select class="platform-tag" style="background:rgba(255,255,255,0.08);border:1px solid rgba(196,225,233,0.2);color:rgba(196,225,233,0.7);font-family:var(--font);font-size:10px;font-weight:700;letter-spacing:1px;padding:4px 8px;border-radius:20px;outline:none;">
+          <option>Platform</option><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>LinkedIn</option><option>X</option>
+        </select>
+        <input type="text" style="background:rgba(255,255,255,0.08);border:1px solid rgba(196,225,233,0.2);border-radius:6px;padding:4px 10px;font-family:var(--font);font-size:11px;font-weight:700;color:var(--gold);width:90px;outline:none;" placeholder="Post date">
+      </div>
+    </div>
+    <div class="ce-body">
+      <div class="two-col" style="margin-bottom:16px;">
+        <div><label class="field-label">Post Theme / Content Type</label><input type="text" placeholder="e.g. Monday carousel — tips post"></div>
+        <div><label class="field-label">Asset Location in Drive</label><input type="text" placeholder="Drive link or folder name"></div>
+      </div>
+      <div class="caption-part cp-hook">
+        <div class="cp-label">🪝 Hook <span class="tip">— Stop the scroll. First 1 to 2 lines only.</span></div>
+        <textarea rows="2" placeholder="e.g. 'You've been posting every day and still getting 12 likes. Here's why.'" oninput="updateCount(this)"></textarea>
+        <div class="char-count"><span>0</span> characters</div>
+      </div>
+      <div class="caption-part cp-body-s">
+        <div class="cp-label">📝 Body <span class="tip">— Value, story, or context. Keep lines short.</span></div>
+        <textarea rows="4" placeholder="e.g. 'Posting without strategy is just noise.&#10;Your audience doesn't owe you attention — you earn it.&#10;&#10;Here is what actually moves the needle:&#10;→ Clarity on who you are talking to&#10;→ Content that solves a real problem&#10;→ Consistency that builds trust over time'" oninput="updateCount(this)"></textarea>
+        <div class="char-count"><span>0</span> characters</div>
+      </div>
+      <div class="caption-part cp-cta">
+        <div class="cp-label">🎯 CTA <span class="tip">— One clear action only.</span></div>
+        <textarea rows="2" placeholder="e.g. 'Save this post and share it with someone who needs to see it. Then DM us the word STRATEGY to find out how we can help you.'" oninput="updateCount(this)"></textarea>
+      </div>
+      <div class="caption-part cp-hash">
+        <div class="cp-label"># Hashtags <span class="tip">— 5 to 15 relevant tags. Niche + broad mix.</span></div>
+        <textarea rows="2" placeholder="#digitalmarketing #socialmediaghana #contentstrategy #ravvismedia #smallbusinessghana"></textarea>
+      </div>
+      <div class="status-row">
+        <span class="status-label">Status:</span>
+        <button class="status-btn draft" onclick="setStatus(this,'draft')">Draft</button>
+        <button class="status-btn review" onclick="setStatus(this,'review')">In Review</button>
+        <button class="status-btn approved" onclick="setStatus(this,'approved')">Approved</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAPTION 2 -->
+  <div class="caption-entry">
+    <div class="ce-header">
+      <div class="ce-title">Post 2</div>
+      <div class="ce-meta">
+        <select class="platform-tag" style="background:rgba(255,255,255,0.08);border:1px solid rgba(196,225,233,0.2);color:rgba(196,225,233,0.7);font-family:var(--font);font-size:10px;font-weight:700;letter-spacing:1px;padding:4px 8px;border-radius:20px;outline:none;">
+          <option>Platform</option><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>LinkedIn</option><option>X</option>
+        </select>
+        <input type="text" style="background:rgba(255,255,255,0.08);border:1px solid rgba(196,225,233,0.2);border-radius:6px;padding:4px 10px;font-family:var(--font);font-size:11px;font-weight:700;color:var(--gold);width:90px;outline:none;" placeholder="Post date">
+      </div>
+    </div>
+    <div class="ce-body">
+      <div class="two-col" style="margin-bottom:16px;">
+        <div><label class="field-label">Post Theme / Content Type</label><input type="text" placeholder="e.g. Wednesday promo post"></div>
+        <div><label class="field-label">Asset Location in Drive</label><input type="text" placeholder="Drive link or folder name"></div>
+      </div>
+      <div class="caption-part cp-hook">
+        <div class="cp-label">🪝 Hook <span class="tip">— Stop the scroll. First 1 to 2 lines only.</span></div>
+        <textarea rows="2" placeholder="Your hook..." oninput="updateCount(this)"></textarea>
+        <div class="char-count"><span>0</span> characters</div>
+      </div>
+      <div class="caption-part cp-body-s">
+        <div class="cp-label">📝 Body <span class="tip">— Value, story, or context. Keep lines short.</span></div>
+        <textarea rows="4" placeholder="Caption body..." oninput="updateCount(this)"></textarea>
+        <div class="char-count"><span>0</span> characters</div>
+      </div>
+      <div class="caption-part cp-cta">
+        <div class="cp-label">🎯 CTA <span class="tip">— One clear action only.</span></div>
+        <textarea rows="2" placeholder="Your CTA..."></textarea>
+      </div>
+      <div class="caption-part cp-hash">
+        <div class="cp-label"># Hashtags</div>
+        <textarea rows="2" placeholder="Hashtags..."></textarea>
+      </div>
+      <div class="status-row">
+        <span class="status-label">Status:</span>
+        <button class="status-btn draft" onclick="setStatus(this,'draft')">Draft</button>
+        <button class="status-btn review" onclick="setStatus(this,'review')">In Review</button>
+        <button class="status-btn approved" onclick="setStatus(this,'approved')">Approved</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAPTION 3 -->
+  <div class="caption-entry">
+    <div class="ce-header">
+      <div class="ce-title">Post 3</div>
+      <div class="ce-meta">
+        <select class="platform-tag" style="background:rgba(255,255,255,0.08);border:1px solid rgba(196,225,233,0.2);color:rgba(196,225,233,0.7);font-family:var(--font);font-size:10px;font-weight:700;letter-spacing:1px;padding:4px 8px;border-radius:20px;outline:none;">
+          <option>Platform</option><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>LinkedIn</option><option>X</option>
+        </select>
+        <input type="text" style="background:rgba(255,255,255,0.08);border:1px solid rgba(196,225,233,0.2);border-radius:6px;padding:4px 10px;font-family:var(--font);font-size:11px;font-weight:700;color:var(--gold);width:90px;outline:none;" placeholder="Post date">
+      </div>
+    </div>
+    <div class="ce-body">
+      <div class="two-col" style="margin-bottom:16px;">
+        <div><label class="field-label">Post Theme / Content Type</label><input type="text" placeholder="e.g. Friday Fix"></div>
+        <div><label class="field-label">Asset Location in Drive</label><input type="text" placeholder="Drive link or folder name"></div>
+      </div>
+      <div class="caption-part cp-hook">
+        <div class="cp-label">🪝 Hook</div>
+        <textarea rows="2" placeholder="Your hook..." oninput="updateCount(this)"></textarea>
+        <div class="char-count"><span>0</span> characters</div>
+      </div>
+      <div class="caption-part cp-body-s">
+        <div class="cp-label">📝 Body</div>
+        <textarea rows="4" placeholder="Caption body..." oninput="updateCount(this)"></textarea>
+        <div class="char-count"><span>0</span> characters</div>
+      </div>
+      <div class="caption-part cp-cta">
+        <div class="cp-label">🎯 CTA</div>
+        <textarea rows="2" placeholder="Your CTA..."></textarea>
+      </div>
+      <div class="caption-part cp-hash">
+        <div class="cp-label"># Hashtags</div>
+        <textarea rows="2" placeholder="Hashtags..."></textarea>
+      </div>
+      <div class="status-row">
+        <span class="status-label">Status:</span>
+        <button class="status-btn draft" onclick="setStatus(this,'draft')">Draft</button>
+        <button class="status-btn review" onclick="setStatus(this,'review')">In Review</button>
+        <button class="status-btn approved" onclick="setStatus(this,'approved')">Approved</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="add-btn" onclick="alert('To add more posts, duplicate one of the caption blocks above and paste it below this button.')">+ Add Another Post Caption</button>
+
+  <div class="footer">
+    <p>Ravvis Media — Caption Writing Sheet — File as: ClientName_Captions_WeekOf</p>
+    <div>
+      <button class="btn btn-out" onclick="window.print()">Print / PDF</button>
+      <button class="btn" onclick="clearForm()">Clear All</button>
+    </div>
+  </div>
+
+</div>
+<script>
+function updateCount(el){
+  const counter = el.parentElement.querySelector('.char-count span');
+  if(counter) counter.textContent = el.value.length;
+}
+function setStatus(btn, level){
+  const row = btn.closest('.status-row');
+  row.querySelectorAll('.status-btn').forEach(b => {
+    b.className = b.className.replace(/active-\w+/,'').trim();
+  });
+  btn.classList.add('active-'+level);
+}
+function clearForm(){
+  if(confirm('Clear all captions and fields?')){
+    document.querySelectorAll('textarea,input[type=text]').forEach(el=>el.value='');
+    document.querySelectorAll('.char-count span').forEach(el=>el.textContent='0');
+    document.querySelectorAll('.status-btn').forEach(b=>b.className=b.className.replace(/active-\w+/,'').trim());
+  }
+}
+</script>
+</body>
+</html>
